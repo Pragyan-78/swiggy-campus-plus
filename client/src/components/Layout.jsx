@@ -18,6 +18,7 @@ import {
 import { useAuth } from '../context/AuthContext.jsx';
 import { useMcp } from '../context/McpContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import { NIT_SILCHAR_HOSTELS, CAMPUS_INFO } from '../lib/hostels.js';
 
 const NAV_ITEMS = [
   { id: 'discover', label: 'Food', short: 'Food', icon: Sparkles },
@@ -29,7 +30,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Layout({ activeTab, setActiveTab, onOpenAiChat, toast, children }) {
-  const { user, setAuthModalOpen, logout } = useAuth();
+  const { user, setAuthModalOpen, logout, selectedHostel, setSelectedHostel } = useAuth();
   const { status, logs, setDrawerOpen } = useMcp();
   const { totalItems, subtotal, setCartOpen } = useCart();
 
@@ -57,12 +58,27 @@ export default function Layout({ activeTab, setActiveTab, onOpenAiChat, toast, c
             <div className="hidden lg:flex items-center gap-1.5 pl-3 border-l border-slate-200 text-left">
               <MapPin className="w-4 h-4 text-swiggy-500 shrink-0" />
               <div className="leading-tight">
-                <div className="text-xs font-extrabold text-ink flex items-center gap-0.5">
-                  {user?.hostel || 'Aravali Hostel, Block C'}
-                  <ChevronDown className="w-3.5 h-3.5 text-swiggy-500" />
+                <div className="relative flex items-center">
+                  <select
+                    aria-label="Select NIT Silchar Hostel"
+                    value={selectedHostel}
+                    onChange={(e) => setSelectedHostel(e.target.value)}
+                    className="appearance-none bg-transparent pr-5 text-xs font-extrabold text-ink cursor-pointer focus:outline-none max-w-[190px] truncate"
+                  >
+                    {NIT_SILCHAR_HOSTELS.map((group) => (
+                      <optgroup key={group.group} label={group.group}>
+                        {group.options.map((h) => (
+                          <option key={h.value} value={h.value}>
+                            {h.label}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-3.5 h-3.5 text-swiggy-500 pointer-events-none absolute right-0" />
                 </div>
-                <div className="text-[11px] text-slate-500 truncate max-w-[160px]">
-                  {user?.campus || 'IIT Delhi — Hostel Zone'}
+                <div className="text-[11px] text-slate-500 truncate max-w-[190px]">
+                  {CAMPUS_INFO.subtitle}
                 </div>
               </div>
             </div>

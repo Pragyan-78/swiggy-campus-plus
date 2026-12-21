@@ -3,9 +3,10 @@ import { ReceiptText, TrendingDown, ShoppingBag, Settings2, Save } from 'lucide-
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { apiRequest } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { NIT_SILCHAR_HOSTELS } from '../lib/hostels.js';
 
 export default function OrdersPage({ onToast }) {
-  const { user, updatePreferences, setAuthModalOpen } = useAuth();
+  const { user, updatePreferences, setAuthModalOpen, selectedHostel, setSelectedHostel } = useAuth();
   const [orders, setOrders] = useState([]);
   const [stats, setStats] = useState({ orderCount: 0, totalSpent: 0, totalSaved: 0, avgOrder: 0 });
   const [loading, setLoading] = useState(true);
@@ -13,7 +14,7 @@ export default function OrdersPage({ onToast }) {
     diet: user?.preferences?.diet || 'veg',
     dailyBudget: user?.preferences?.dailyBudget || 120,
     highProtein: Boolean(user?.preferences?.highProtein),
-    hostel: user?.hostel || 'Aravali Hostel, Block C',
+    hostel: selectedHostel || user?.hostel || 'BH-9 (Mega Hostel)',
     room: user?.room || '204',
   });
 
@@ -23,11 +24,11 @@ export default function OrdersPage({ onToast }) {
         diet: user.preferences?.diet || 'veg',
         dailyBudget: user.preferences?.dailyBudget || 120,
         highProtein: Boolean(user.preferences?.highProtein),
-        hostel: user.hostel || 'Aravali Hostel, Block C',
+        hostel: selectedHostel || user.hostel || 'BH-9 (Mega Hostel)',
         room: user.room || '204',
       });
     }
-  }, [user]);
+  }, [user, selectedHostel]);
 
   const loadOrders = useCallback(async () => {
     setLoading(true);
@@ -147,12 +148,25 @@ export default function OrdersPage({ onToast }) {
 
           <div className="grid grid-cols-2 gap-2.5">
             <label className="text-[11px] font-semibold text-slate-600">
-              Hostel / PG
-              <input
+              NIT Silchar Hostel
+              <select
                 value={prefs.hostel}
-                onChange={(e) => setPrefs({ ...prefs, hostel: e.target.value })}
-                className="mt-1 w-full px-3 py-2 rounded-xl bg-slate-100 text-xs text-ink"
-              />
+                onChange={(e) => {
+                  setPrefs({ ...prefs, hostel: e.target.value });
+                  setSelectedHostel(e.target.value);
+                }}
+                className="mt-1 w-full px-3 py-2 rounded-xl bg-slate-100 text-xs font-semibold text-ink"
+              >
+                {NIT_SILCHAR_HOSTELS.map((group) => (
+                  <optgroup key={group.group} label={group.group}>
+                    {group.options.map((h) => (
+                      <option key={h.value} value={h.value}>
+                        {h.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
             </label>
             <label className="text-[11px] font-semibold text-slate-600">
               Room

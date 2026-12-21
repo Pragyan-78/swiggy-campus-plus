@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, ShoppingBag, Tag, Users, ShieldCheck, ArrowRight, Trash2, Sparkles } from 'lucide-react';
 import { useCart } from '../context/CartContext.jsx';
 import { useMcp } from '../context/McpContext.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
+import { getDropPointForHostel } from '../lib/hostels.js';
 import { apiRequest } from '../lib/api.js';
 
 const COUPONS = [
@@ -13,9 +15,14 @@ const COUPONS = [
 export default function CartDrawer({ onToast, onConvertToGroup }) {
   const { items, cartOpen, setCartOpen, addItem, decrement, removeItem, clearCart, subtotal, setTracking } = useCart();
   const { refreshMcp } = useMcp();
+  const { selectedHostel } = useAuth();
   const [coupon, setCoupon] = useState('CAMPUS20');
-  const [dropNote, setDropNote] = useState('Leave at Block C Security Desk');
+  const [dropNote, setDropNote] = useState(`Leave at ${getDropPointForHostel(selectedHostel)}`);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    setDropNote(`Leave at ${getDropPointForHostel(selectedHostel)}`);
+  }, [selectedHostel]);
 
   if (!cartOpen) return null;
 

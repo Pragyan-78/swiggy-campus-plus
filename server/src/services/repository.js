@@ -153,8 +153,8 @@ export const repo = {
         avatar: profile.avatar || profile.name.slice(0, 2).toUpperCase(),
         provider: profile.provider || 'demo',
         providerId: profile.providerId || genId('pid'),
-        campus: 'IIT Delhi — Hostel Zone',
-        hostel: 'Aravali Hostel, Block C',
+        campus: 'NIT Silchar — Fakiratilla',
+        hostel: 'BH-9 (Mega Hostel)',
         room: '212',
         role: 'student',
         preferences: {

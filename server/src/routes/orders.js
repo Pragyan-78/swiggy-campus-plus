@@ -164,7 +164,7 @@ router.post(
       tracking: {
         orderId: order._id,
         etaMin: 22,
-        dropPoint: req.body.dropNote || req.user?.hostel || 'Aravali Hostel, Block C Gate',
+        dropPoint: req.body.dropNote || req.user?.hostel || 'BH-9 Ground Floor Desk',
         riderName: 'Rahul Kumar',
         riderRating: 4.9,
         vehicle: 'EV Campus Bike',

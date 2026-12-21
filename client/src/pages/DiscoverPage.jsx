@@ -14,11 +14,13 @@ import {
   Heart,
   Utensils,
   Zap,
+  MapPin,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useMcp } from '../context/McpContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import { NIT_SILCHAR_HOSTELS } from '../lib/hostels.js';
 import MealCard from '../components/MealCard.jsx';
 
 const BUDGET_PRESETS = [
@@ -49,7 +51,7 @@ const FOOD_CATEGORIES = [
 ];
 
 export default function DiscoverPage({ onNavigate, onAddToGroup, onToast }) {
-  const { user } = useAuth();
+  const { user, selectedHostel, setSelectedHostel } = useAuth();
   const { refreshMcp } = useMcp();
   const { favorites } = useCart();
 
@@ -135,11 +137,36 @@ export default function DiscoverPage({ onNavigate, onAddToGroup, onToast }) {
         <div className="absolute inset-0 bg-gradient-to-r from-[#02060C]/95 via-[#02060C]/78 to-[#FC8019]/35" />
 
         <div className="relative z-10 p-6 md:p-10 max-w-2xl space-y-4 text-white">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur border border-white/20 text-[11px] font-bold">
+          <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur border border-white/20 text-[11px] font-bold">
             {isNight ? <Moon className="w-3.5 h-3.5 text-amber-300" /> : <SunMedium className="w-3.5 h-3.5 text-amber-300" />}
             <span>{aiData.mealWindow?.label || 'Campus Dining'}</span>
             <span className="opacity-40">•</span>
-            <span className="text-swiggy-200">Swiggy Food for Thought 2.0</span>
+            <span className="text-swiggy-200">NIT Silchar Campus</span>
+          </div>
+
+          {/* Mobile / Hero quick NIT Silchar Hostel Dropdown */}
+          <div className="flex items-center gap-2 bg-white/15 backdrop-blur border border-white/25 rounded-xl px-3 py-2 w-fit max-w-full">
+            <MapPin className="w-4 h-4 text-swiggy-500 shrink-0" />
+            <span className="text-[11px] font-bold text-slate-200 whitespace-nowrap">Deliver to:</span>
+            <select
+              aria-label="Deliver to NIT Silchar Hostel"
+              value={selectedHostel}
+              onChange={(e) => {
+                setSelectedHostel(e.target.value);
+                onToast?.(`Delivery hostel switched to ${e.target.value}`);
+              }}
+              className="bg-transparent text-white text-xs font-extrabold focus:outline-none cursor-pointer pr-1"
+            >
+              {NIT_SILCHAR_HOSTELS.map((group) => (
+                <optgroup key={group.group} label={`NIT Silchar — ${group.group}`} className="text-ink">
+                  {group.options.map((h) => (
+                    <option key={h.value} value={h.value} className="text-ink">
+                      {h.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
           </div>
 
           <h1 className="text-3xl md:text-[42px] font-extrabold leading-[1.08] tracking-tight">

@@ -88,9 +88,9 @@ export const SEED_REWARDS = {
     },
   ],
   hostelLeaderboard: [
-    { rank: 1, hostel: 'Kailash Hostel — Block A', pooledOrders: 148, savedTotal: 19240 },
-    { rank: 2, hostel: 'Aravali Hostel — Block C', pooledOrders: 132, savedTotal: 17160, isYou: true },
-    { rank: 3, hostel: 'Nilgiri PG & Hostel', pooledOrders: 109, savedTotal: 13880 },
-    { rank: 4, hostel: 'Vindhya Girls Hostel', pooledOrders: 94, savedTotal: 12120 },
+    { rank: 1, hostel: 'BH-6 (Rollicksome)', pooledOrders: 148, savedTotal: 19240 },
+    { rank: 2, hostel: 'BH-9 (Mega Hostel)', pooledOrders: 132, savedTotal: 17160, isYou: true },
+    { rank: 3, hostel: 'GH-3 (Kalpana Chawla Hall)', pooledOrders: 109, savedTotal: 13880 },
+    { rank: 4, hostel: 'Aryabhatta Hostel (PG)', pooledOrders: 94, savedTotal: 12120 },
   ],
 };

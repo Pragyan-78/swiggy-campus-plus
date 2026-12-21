@@ -8,6 +8,14 @@ export function AuthProvider({ children }) {
   const [providers, setProviders] = useState(null);
   const [loading, setLoading] = useState(true);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [selectedHostel, setSelectedHostelState] = useState(
+    () => localStorage.getItem('sc_hostel') || 'BH-9 (Mega Hostel)'
+  );
+
+  const setSelectedHostel = useCallback((hostel) => {
+    setSelectedHostelState(hostel);
+    localStorage.setItem('sc_hostel', hostel);
+  }, []);
 
   const refreshAuth = useCallback(async () => {
     try {
@@ -69,6 +77,8 @@ export function AuthProvider({ children }) {
         loading,
         authModalOpen,
         setAuthModalOpen,
+        selectedHostel,
+        setSelectedHostel,
         refreshAuth,
         loginDemo,
         linkSwiggyPkce,

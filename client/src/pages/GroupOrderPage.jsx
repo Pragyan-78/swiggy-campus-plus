@@ -18,12 +18,13 @@ import {
 import { apiRequest } from '../lib/api.js';
 import { getSocket } from '../lib/socket.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { NIT_SILCHAR_HOSTELS, getDropPointForHostel } from '../lib/hostels.js';
 import { useMcp } from '../context/McpContext.jsx';
 
 const FRIEND_NAMES = ['Ananya Roy', 'Siddharth Rao', 'Tanvi Joshi', 'Kabir Malhotra', 'Neha Kapoor', 'Vikram Das'];
 
 export default function GroupOrderPage({ onToast, pendingGroupItem, clearPendingGroupItem }) {
-  const { user } = useAuth();
+  const { user, selectedHostel, setSelectedHostel } = useAuth();
   const { refreshMcp } = useMcp();
 
   const [groups, setGroups] = useState([]);
@@ -36,12 +37,22 @@ export default function GroupOrderPage({ onToast, pendingGroupItem, clearPending
   const [busy, setBusy] = useState(false);
 
   const [createForm, setCreateForm] = useState({
-    title: 'Hostel Block C Dinner Pool',
-    hostelName: user?.hostel || 'Aravali Hostel, Block C',
-    dropPoint: 'Block C Ground Floor Desk',
+    title: 'BH-9 Late-Night Biryani Pool',
+    hostelName: selectedHostel || user?.hostel || 'BH-9 (Mega Hostel)',
+    dropPoint: getDropPointForHostel(selectedHostel || user?.hostel || 'BH-9 (Mega Hostel)'),
     restaurantSlug: 'bapu-biryani-house',
     lockMinutes: 25,
   });
+
+  useEffect(() => {
+    if (selectedHostel) {
+      setCreateForm((prev) => ({
+        ...prev,
+        hostelName: selectedHostel,
+        dropPoint: getDropPointForHostel(selectedHostel),
+      }));
+    }
+  }, [selectedHostel]);
 
   const activeGroup = groups.find((g) => g.code === activeCode) || groups[0] || null;
 
@@ -256,19 +267,36 @@ export default function GroupOrderPage({ onToast, pendingGroupItem, clearPending
             placeholder="Pool title"
             value={createForm.title}
             onChange={(e) => setCreateForm({ ...createForm, title: e.target.value })}
-            className="px-3 py-2 rounded-xl bg-slate-100 text-xs font-medium lg:col-span-2"
+            className="px-3 py-2.5 rounded-xl bg-slate-100 text-xs font-semibold lg:col-span-2"
           />
-          <input
-            required
-            placeholder="Hostel / PG Name"
+          <select
+            aria-label="Select NIT Silchar Hostel"
             value={createForm.hostelName}
-            onChange={(e) => setCreateForm({ ...createForm, hostelName: e.target.value })}
-            className="px-3 py-2 rounded-xl bg-slate-100 text-xs font-medium"
-          />
+            onChange={(e) => {
+              const nextHostel = e.target.value;
+              setSelectedHostel(nextHostel);
+              setCreateForm({
+                ...createForm,
+                hostelName: nextHostel,
+                dropPoint: getDropPointForHostel(nextHostel),
+              });
+            }}
+            className="px-3 py-2.5 rounded-xl bg-slate-100 text-xs font-semibold"
+          >
+            {NIT_SILCHAR_HOSTELS.map((group) => (
+              <optgroup key={group.group} label={`NIT Silchar — ${group.group}`}>
+                {group.options.map((h) => (
+                  <option key={h.value} value={h.value}>
+                    {h.label}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
           <select
             value={createForm.restaurantSlug}
             onChange={(e) => setCreateForm({ ...createForm, restaurantSlug: e.target.value })}
-            className="px-3 py-2 rounded-xl bg-slate-100 text-xs font-medium"
+            className="px-3 py-2.5 rounded-xl bg-slate-100 text-xs font-semibold"
           >
             {restaurants.map((r) => (
               <option key={r.slug} value={r.slug}>
@@ -279,7 +307,7 @@ export default function GroupOrderPage({ onToast, pendingGroupItem, clearPending
           <button
             disabled={busy}
             type="submit"
-            className="px-4 py-2 rounded-xl bg-ink text-white text-xs font-bold hover:bg-slate-800 transition"
+            className="px-4 py-2.5 rounded-xl bg-ink text-white text-xs font-extrabold hover:bg-slate-800 transition"
           >
             Launch QR Pool
           </button>
