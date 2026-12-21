@@ -17,6 +17,7 @@ export const SEED_RESTAURANTS = [
     couponDiscountPct: 20,
     couponMaxDiscount: 40,
     imageEmoji: '🍛',
+    imageUrl: '/images/rajma-chawal.jpg',
     accentColor: '#FC8019',
   },
   {
@@ -37,6 +38,7 @@ export const SEED_RESTAURANTS = [
     couponDiscountPct: 15,
     couponMaxDiscount: 35,
     imageEmoji: '🍱',
+    imageUrl: '/images/chole-chawal.jpg',
     accentColor: '#16A34A',
   },
   {
@@ -57,6 +59,7 @@ export const SEED_RESTAURANTS = [
     couponDiscountPct: 10,
     couponMaxDiscount: 25,
     imageEmoji: '🥞',
+    imageUrl: '/images/masala-dosa.jpg',
     accentColor: '#D97706',
   },
   {
@@ -77,6 +80,7 @@ export const SEED_RESTAURANTS = [
     couponDiscountPct: 25,
     couponMaxDiscount: 50,
     imageEmoji: '🌯',
+    imageUrl: '/images/kathi-roll.jpg',
     accentColor: '#7C3AED',
   },
   {
@@ -97,6 +101,7 @@ export const SEED_RESTAURANTS = [
     couponDiscountPct: 20,
     couponMaxDiscount: 45,
     imageEmoji: '🥗',
+    imageUrl: '/images/protein-bowl.jpg',
     accentColor: '#059669',
   },
   {
@@ -117,6 +122,7 @@ export const SEED_RESTAURANTS = [
     couponDiscountPct: 25,
     couponMaxDiscount: 60,
     imageEmoji: '🍲',
+    imageUrl: '/images/biryani.jpg',
     accentColor: '#DC2626',
   },
   {
@@ -137,6 +143,7 @@ export const SEED_RESTAURANTS = [
     couponDiscountPct: 10,
     couponMaxDiscount: 20,
     imageEmoji: '🍜',
+    imageUrl: '/images/maggi-chai.jpg',
     accentColor: '#EA580C',
   },
 ];
@@ -161,6 +168,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['breakfast', 'snack', 'lunch'],
     tags: ['pocket-saver', 'fast-delivery', 'light'],
     isSubscriptionEligible: false,
+    imageUrl: '/images/idli-sambar.jpg',
     emoji: '⚪',
   },
   {
@@ -181,6 +189,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['snack', 'dinner', 'late-night'],
     tags: ['late-night', 'hostel-fav', 'pocket-saver'],
     isSubscriptionEligible: false,
+    imageUrl: '/images/maggi-chai.jpg',
     emoji: '🍜',
   },
   {
@@ -201,6 +210,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['breakfast', 'snack', 'late-night'],
     tags: ['pocket-saver', 'fast-delivery'],
     isSubscriptionEligible: false,
+    imageUrl: '/images/maggi-chai.jpg',
     emoji: '☕',
   },
   {
@@ -221,6 +231,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['breakfast', 'snack'],
     tags: ['pocket-saver', 'filling'],
     isSubscriptionEligible: false,
+    imageUrl: '/images/poha.jpg',
     emoji: '🍚',
   },
   // ₹50 - ₹100 true price (Best Value Student Staples)
@@ -242,6 +253,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['lunch', 'dinner'],
     tags: ['max-value', 'bestseller', 'mess-upgrade', 'filling'],
     isSubscriptionEligible: true,
+    imageUrl: '/images/rajma-chawal.jpg',
     emoji: '🍛',
   },
   {
@@ -262,6 +274,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['lunch', 'dinner'],
     tags: ['max-value', 'homestyle', 'filling'],
     isSubscriptionEligible: true,
+    imageUrl: '/images/paneer-thali.jpg',
     emoji: '🫓',
   },
   {
@@ -282,6 +295,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['breakfast', 'lunch', 'snack', 'dinner'],
     tags: ['bestseller', 'fast-delivery', 'max-value'],
     isSubscriptionEligible: true,
+    imageUrl: '/images/masala-dosa.jpg',
     emoji: '🥞',
   },
   {
@@ -302,6 +316,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['lunch', 'dinner'],
     tags: ['max-value', 'filling', 'hostel-fav'],
     isSubscriptionEligible: true,
+    imageUrl: '/images/chole-chawal.jpg',
     emoji: '🍲',
   },
   {
@@ -322,6 +337,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['lunch', 'dinner', 'late-night'],
     tags: ['high-protein', 'max-value', 'filling'],
     isSubscriptionEligible: true,
+    imageUrl: '/images/egg-curry.jpg',
     emoji: '🍳',
   },
   {
@@ -342,6 +358,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['snack', 'dinner', 'late-night'],
     tags: ['late-night', 'high-protein', 'hostel-fav'],
     isSubscriptionEligible: false,
+    imageUrl: '/images/kathi-roll.jpg',
     emoji: '🌯',
   },
   {
@@ -362,6 +379,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['snack', 'dinner', 'late-night'],
     tags: ['late-night', 'hostel-fav', 'high-protein'],
     isSubscriptionEligible: false,
+    imageUrl: '/images/maggi-chai.jpg',
     emoji: '🍜',
   },
   // ₹100 - ₹150 true price
@@ -383,6 +401,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['lunch', 'dinner'],
     tags: ['max-value', 'bestseller', 'high-protein', 'filling'],
     isSubscriptionEligible: true,
+    imageUrl: '/images/paneer-thali.jpg',
     emoji: '🍱',
   },
   {
@@ -403,6 +422,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['lunch', 'dinner', 'late-night'],
     tags: ['high-protein', 'gym-fav', 'healthy'],
     isSubscriptionEligible: true,
+    imageUrl: '/images/protein-bowl.jpg',
     emoji: '🥗',
   },
   {
@@ -423,6 +443,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['snack', 'dinner', 'late-night'],
     tags: ['late-night', 'high-protein', 'bestseller'],
     isSubscriptionEligible: false,
+    imageUrl: '/images/kathi-roll.jpg',
     emoji: '🌯',
   },
   {
@@ -443,6 +464,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['lunch', 'dinner', 'late-night'],
     tags: ['bestseller', 'filling', 'high-protein', 'late-night'],
     isSubscriptionEligible: true,
+    imageUrl: '/images/biryani.jpg',
     emoji: '🍲',
   },
   {
@@ -463,6 +485,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['lunch', 'dinner', 'late-night'],
     tags: ['filling', 'late-night', 'max-value'],
     isSubscriptionEligible: true,
+    imageUrl: '/images/biryani.jpg',
     emoji: '🍚',
   },
   // ₹150 - ₹200 true price & Group Combos
@@ -484,6 +507,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['lunch', 'dinner', 'late-night'],
     tags: ['high-protein', 'gym-fav', 'healthy'],
     isSubscriptionEligible: false,
+    imageUrl: '/images/protein-bowl.jpg',
     emoji: '🍗',
   },
   {
@@ -506,6 +530,7 @@ export const SEED_MENU_ITEMS = [
     isSubscriptionEligible: false,
     isGroupCombo: true,
     servesCount: 3,
+    imageUrl: '/images/paneer-thali.jpg',
     emoji: '🎉',
   },
   {
@@ -528,6 +553,7 @@ export const SEED_MENU_ITEMS = [
     isSubscriptionEligible: false,
     isGroupCombo: true,
     servesCount: 4,
+    imageUrl: '/images/biryani.jpg',
     emoji: '🪣',
   },
   {
@@ -548,6 +574,7 @@ export const SEED_MENU_ITEMS = [
     mealWindows: ['snack', 'dinner', 'late-night'],
     tags: ['late-night', 'hostel-fav', 'filling'],
     isSubscriptionEligible: false,
+    imageUrl: '/images/kathi-roll.jpg',
     emoji: '📦',
   },
 ];

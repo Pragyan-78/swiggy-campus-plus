@@ -93,6 +93,29 @@ export const SWIGGY_MCP_TOOLS = [
       },
     },
   },
+  {
+    name: 'get_dineout_deals',
+    server: 'swiggy-dineout',
+    description: 'Discovers nearby campus cafés and restaurants offering Swiggy Dineout student discounts.',
+    inputSchema: {
+      type: 'object',
+      properties: { area: { type: 'string' } },
+    },
+  },
+  {
+    name: 'book_dineout_table',
+    server: 'swiggy-dineout',
+    description: 'Reserves a group table with student Dineout discount applied.',
+    inputSchema: {
+      type: 'object',
+      required: ['venueId', 'slot', 'guests'],
+      properties: {
+        venueId: { type: 'string' },
+        slot: { type: 'string' },
+        guests: { type: 'number' },
+      },
+    },
+  },
 ];
 
 export function getMcpStatus() {
@@ -283,6 +306,24 @@ async function executeSimulatedTool(toolName, args) {
         restaurant: rest?.name,
         quantity: qty,
         truePriceBreakdown: pricing,
+      };
+    }
+
+    case 'get_dineout_deals': {
+      return {
+        area: args.area || 'Campus',
+        dealsCount: 4,
+        highlights: ['Flat 25% Off with Student ID', 'Free Mocktail for 4+ Squad'],
+      };
+    }
+
+    case 'book_dineout_table': {
+      return {
+        confirmed: true,
+        venueId: args.venueId,
+        slot: args.slot,
+        guests: Number(args.guests || 4),
+        confirmationCode: `SWG-DIN-${Math.floor(1000 + Math.random() * 8999)}`,
       };
     }
 

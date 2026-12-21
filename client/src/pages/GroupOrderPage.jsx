@@ -385,21 +385,26 @@ export default function GroupOrderPage({ onToast, pendingGroupItem, clearPending
               </h3>
               <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
                 {menuItems.map((it) => (
-                  <div key={it.sku} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="font-bold text-xs text-ink truncate">
-                        {it.emoji} {it.name}
-                      </div>
-                      <div className="text-[11px] text-slate-500">
-                        ₹{it.basePrice} • {it.portionGrams}g • {it.diet}
+                  <div key={it.sku} className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2.5 hover:border-swiggy-300 transition">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <img
+                        src={it.imageUrl || '/images/biryani.jpg'}
+                        alt={it.name}
+                        className="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200"
+                      />
+                      <div className="min-w-0">
+                        <div className="font-bold text-xs text-ink truncate">{it.name}</div>
+                        <div className="text-[11px] text-slate-500">
+                          ₹{it.basePrice} • {it.portionGrams}g • {it.diet}
+                        </div>
                       </div>
                     </div>
                     <button
                       disabled={busy || activeGroup.status !== 'open'}
                       onClick={() => handleAddItem(it.sku)}
-                      className="shrink-0 px-3 py-1.5 rounded-lg bg-swiggy-500 hover:bg-swiggy-600 text-white text-[11px] font-bold disabled:opacity-50"
+                      className="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-brandGreen hover:bg-brandGreen hover:text-white hover:border-brandGreen text-[11px] font-extrabold transition disabled:opacity-50"
                     >
-                      + Add
+                      + ADD
                     </button>
                   </div>
                 ))}

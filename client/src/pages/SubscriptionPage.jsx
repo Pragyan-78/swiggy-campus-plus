@@ -333,24 +333,34 @@ export default function SubscriptionPage({ onToast }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {eligibleMeals.slice(0, 4).map((m) => (
-              <div key={m.sku} className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+              <div key={m.sku} className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-card hover:shadow-hover transition flex flex-col justify-between">
                 <div>
-                  <div className="text-2xl mb-1">{m.emoji}</div>
-                  <div className="font-bold text-xs text-ink">{m.name}</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">{m.restaurantName}</div>
-                  <div className="text-[10px] text-emerald-700 font-semibold mt-1">
-                    {m.portionGrams}g • {m.proteinGrams}g protein
+                  <div className="relative h-32 w-full overflow-hidden">
+                    <img src={m.imageUrl || '/images/paneer-thali.jpg'} alt={m.name} className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 swiggy-scrim" />
+                    <span className="absolute bottom-2 left-2.5 text-[10px] font-extrabold text-white bg-brandGreen px-2 py-0.5 rounded-full">
+                      ₹0 with MessPass
+                    </span>
+                  </div>
+                  <div className="p-3.5">
+                    <div className="font-extrabold text-xs text-ink line-clamp-1">{m.name}</div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">{m.restaurantName}</div>
+                    <div className="text-[10px] text-brandGreen-dark font-bold mt-1">
+                      {m.portionGrams}g • {m.proteinGrams}g protein
+                    </div>
                   </div>
                 </div>
-                <button
-                  disabled={busy || sub.status === 'paused' || sub.mealsRemaining <= 0}
-                  onClick={() => handleRedeem(m.sku)}
-                  className="w-full py-2 rounded-xl bg-swiggy-500 hover:bg-swiggy-600 text-white text-xs font-bold disabled:opacity-50 transition"
-                >
-                  Redeem 1 Credit
-                </button>
+                <div className="px-3.5 pb-3.5">
+                  <button
+                    disabled={busy || sub.status === 'paused' || sub.mealsRemaining <= 0}
+                    onClick={() => handleRedeem(m.sku)}
+                    className="w-full py-2 rounded-xl bg-swiggy-500 hover:bg-swiggy-600 text-white text-xs font-extrabold disabled:opacity-50 transition"
+                  >
+                    Redeem 1 Credit
+                  </button>
+                </div>
               </div>
             ))}
           </div>

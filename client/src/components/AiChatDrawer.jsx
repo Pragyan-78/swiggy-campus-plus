@@ -110,23 +110,28 @@ export default function AiChatDrawer({ open, onClose, onOrderMeal }) {
                   {m.picks.slice(0, 3).map((pick) => (
                     <div
                       key={pick.sku}
-                      className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 shadow-xs"
+                      className="p-2.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2.5 shadow-xs"
                     >
-                      <div className="min-w-0">
-                        <div className="font-bold text-xs text-ink truncate">{pick.name}</div>
-                        <div className="text-[10px] text-slate-500">
-                          {pick.restaurantName} • {pick.portionGrams}g • {pick.proteinGrams}g protein
+                      <img
+                        src={pick.imageUrl || '/images/rajma-chawal.jpg'}
+                        alt={pick.name}
+                        className="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="font-extrabold text-xs text-ink truncate">{pick.name}</div>
+                        <div className="text-[10px] text-slate-500 truncate">
+                          {pick.restaurantName} • {pick.portionGrams}g • {pick.proteinGrams}g P
                         </div>
-                        <div className="text-[11px] font-extrabold text-emerald-700 mt-0.5">
+                        <div className="text-[11px] font-extrabold text-brandGreen mt-0.5">
                           ₹{pick.pricing.totalPrice} TruePrice{' '}
                           <span className="text-slate-400 font-normal">({pick.aiScore}% match)</span>
                         </div>
                       </div>
                       <button
                         onClick={() => onOrderMeal(pick, 'ai-pick')}
-                        className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-swiggy-500 text-white text-[11px] font-bold hover:bg-swiggy-600"
+                        className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-brandGreen text-white text-[11px] font-extrabold hover:bg-brandGreen-dark"
                       >
-                        <ShoppingBag className="w-3 h-3" /> Order
+                        <ShoppingBag className="w-3 h-3" /> ADD
                       </button>
                     </div>
                   ))}

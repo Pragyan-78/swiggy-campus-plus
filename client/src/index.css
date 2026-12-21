@@ -4,9 +4,9 @@
 
 @layer base {
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #f6f7fa;
-    color: #1c1c28;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #f5f6f8;
+    color: #02060c;
   }
 }
 
@@ -21,7 +21,7 @@
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -29,6 +29,20 @@
   }
 }
 
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
 .animate-slide-up {
-  animation: slideUp 0.28s ease-out forwards;
+  animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.2s ease-in-out infinite;
+}
+
+/* Signature Swiggy image gradient scrim */
+.swiggy-scrim {
+  background: linear-gradient(180deg, rgba(2, 6, 12, 0) 42%, rgba(2, 6, 12, 0.86) 100%);
 }

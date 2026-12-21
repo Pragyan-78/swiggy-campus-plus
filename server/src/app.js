@@ -17,6 +17,8 @@ import groupOrderRoutes from './routes/groupOrders.js';
 import subscriptionRoutes from './routes/subscriptions.js';
 import orderRoutes from './routes/orders.js';
 import mcpRoutes from './routes/mcp.js';
+import dineoutRoutes from './routes/dineout.js';
+import rewardsRoutes from './routes/rewards.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -63,6 +65,8 @@ export function createApp() {
   app.use('/api/subscriptions', subscriptionRoutes);
   app.use('/api/orders', orderRoutes);
   app.use('/api/mcp', mcpRoutes);
+  app.use('/api/dineout', dineoutRoutes);
+  app.use('/api/rewards', rewardsRoutes);
 
   // Serve built React SPA in production / unified Docker deployment
   const clientDist = path.resolve(__dirname, '../../client/dist');

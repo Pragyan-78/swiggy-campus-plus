@@ -10,61 +10,76 @@ import {
   LogIn,
   LogOut,
   MapPin,
+  ChevronDown,
+  ShoppingBag,
+  Utensils,
+  ArrowRight,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useMcp } from '../context/McpContext.jsx';
+import { useCart } from '../context/CartContext.jsx';
 
 const NAV_ITEMS = [
-  { id: 'discover', label: 'Budget & AI', short: 'Discover', icon: Sparkles },
-  { id: 'group', label: 'SquadCart', short: 'Group', icon: Users },
+  { id: 'discover', label: 'Food', short: 'Food', icon: Sparkles },
+  { id: 'group', label: 'SquadCart', short: 'Squad', icon: Users },
   { id: 'pass', label: 'MessPass', short: 'Pass', icon: CalendarCheck },
-  { id: 'orders', label: 'My Savings', short: 'Orders', icon: ReceiptText },
-  { id: 'arch', label: 'System & Impact', short: 'Impact', icon: Cpu },
+  { id: 'dineout', label: 'Dineout', short: 'Dineout', icon: Utensils },
+  { id: 'orders', label: 'Savings', short: 'Orders', icon: ReceiptText },
+  { id: 'arch', label: 'Impact', short: 'Impact', icon: Cpu },
 ];
 
 export default function Layout({ activeTab, setActiveTab, onOpenAiChat, toast, children }) {
   const { user, setAuthModalOpen, logout } = useAuth();
   const { status, logs, setDrawerOpen } = useMcp();
+  const { totalItems, subtotal, setCartOpen } = useCart();
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas pb-20 md:pb-10">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          {/* Brand */}
-          <button
-            onClick={() => setActiveTab('discover')}
-            className="flex items-center gap-2.5 text-left shrink-0"
-          >
-            <div className="w-9 h-9 rounded-xl bg-swiggy-500 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
-              S
-            </div>
-            <div className="leading-tight">
-              <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-[15px] tracking-tight text-ink">Swiggy</span>
-                <span className="text-[11px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-swiggy-50 text-swiggy-600 border border-swiggy-200">
-                  Campus
-                </span>
+    <div className="min-h-screen flex flex-col bg-canvas pb-28 md:pb-14">
+      {/* Authentic Swiggy Sticky Header */}
+      <header className="sticky top-0 z-40 bg-white/98 backdrop-blur border-b border-slate-200/80 shadow-[0_2px_10px_rgba(2,6,12,0.04)]">
+        <div className="max-w-7xl mx-auto px-4 h-[72px] flex items-center justify-between gap-3">
+          {/* Brand + Location Selector */}
+          <div className="flex items-center gap-4 shrink-0">
+            <button onClick={() => setActiveTab('discover')} className="flex items-center gap-2 group">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-swiggy-500 to-orange-600 text-white flex items-center justify-center font-black text-xl shadow-md group-hover:scale-105 transition">
+                S
               </div>
-              <div className="hidden sm:flex items-center gap-1 text-[11px] text-slate-500">
-                <MapPin className="w-3 h-3 text-swiggy-500" />
-                <span>{user?.hostel || 'Aravali Hostel, Block C'}</span>
+              <div className="leading-tight text-left hidden sm:block">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-extrabold text-[17px] tracking-tight text-ink">swiggy</span>
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-swiggy-50 text-swiggy-600 border border-swiggy-200">
+                    Campus
+                  </span>
+                </div>
+              </div>
+            </button>
+
+            <div className="hidden lg:flex items-center gap-1.5 pl-3 border-l border-slate-200 text-left">
+              <MapPin className="w-4 h-4 text-swiggy-500 shrink-0" />
+              <div className="leading-tight">
+                <div className="text-xs font-extrabold text-ink flex items-center gap-0.5">
+                  {user?.hostel || 'Aravali Hostel, Block C'}
+                  <ChevronDown className="w-3.5 h-3.5 text-swiggy-500" />
+                </div>
+                <div className="text-[11px] text-slate-500 truncate max-w-[160px]">
+                  {user?.campus || 'IIT Delhi — Hostel Zone'}
+                </div>
               </div>
             </div>
-          </button>
+          </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl">
+          <nav className="hidden md:flex items-center gap-1">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
               const active = activeTab === id;
               return (
                 <button
                   key={id}
                   onClick={() => setActiveTab(id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-bold transition-all ${
                     active
-                      ? 'bg-white text-swiggy-600 shadow-sm'
-                      : 'text-slate-600 hover:text-ink'
+                      ? 'text-swiggy-600 bg-swiggy-50'
+                      : 'text-slateInk hover:text-swiggy-600 hover:bg-slate-50'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -74,25 +89,39 @@ export default function Layout({ activeTab, setActiveTab, onOpenAiChat, toast, c
             })}
           </nav>
 
-          {/* Actions */}
-          <div className="flex items-center gap-2">
+          {/* Right Controls */}
+          <div className="flex items-center gap-2 shrink-0">
             {/* MCP Inspector Pill */}
             <button
               onClick={() => setDrawerOpen(true)}
-              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition"
+              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-emerald-200 bg-brandGreen-soft text-brandGreen-dark hover:bg-emerald-100 transition"
               title="Inspect live Swiggy MCP JSON-RPC calls"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-brandGreen animate-pulse" />
               <Terminal className="w-3.5 h-3.5" />
-              <span>MCP {status?.mode === 'live' ? 'Live' : 'Active'}</span>
-              <span className="bg-emerald-600 text-white px-1.5 py-0.5 rounded-full text-[10px]">
+              <span>MCP {status?.mode === 'live' ? 'Live' : 'ON'}</span>
+              <span className="bg-brandGreen text-white px-1.5 py-0.5 rounded-full text-[10px]">
                 {logs.length}
               </span>
             </button>
 
-            {/* Auth Button */}
+            {/* Cart Button */}
+            <button
+              onClick={() => setCartOpen(true)}
+              className="relative flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 hover:border-swiggy-400 bg-white text-ink text-xs font-extrabold transition"
+            >
+              <ShoppingBag className="w-4 h-4 text-swiggy-500" />
+              <span className="hidden sm:inline">Cart</span>
+              {totalItems > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-brandGreen text-white text-[10px] font-extrabold">
+                  {totalItems}
+                </span>
+              )}
+            </button>
+
+            {/* User / Auth */}
             {user ? (
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 <button
                   onClick={() => setAuthModalOpen(true)}
                   className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200/80 transition"
@@ -100,18 +129,18 @@ export default function Layout({ activeTab, setActiveTab, onOpenAiChat, toast, c
                   {user.avatar?.startsWith('http') ? (
                     <img src={user.avatar} alt={user.name} className="w-7 h-7 rounded-full object-cover" />
                   ) : (
-                    <span className="w-7 h-7 rounded-full bg-ink text-white text-xs font-bold flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-full bg-ink text-white text-xs font-extrabold flex items-center justify-center">
                       {user.avatar || user.name.slice(0, 2).toUpperCase()}
                     </span>
                   )}
-                  <span className="hidden lg:inline text-xs font-semibold text-ink max-w-[90px] truncate">
+                  <span className="hidden xl:inline text-xs font-bold text-ink max-w-[80px] truncate">
                     {user.name.split(' ')[0]}
                   </span>
-                  {user.swiggyLinked && <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />}
+                  {user.swiggyLinked && <ShieldCheck className="w-3.5 h-3.5 text-brandGreen" />}
                 </button>
                 <button
                   onClick={logout}
-                  className="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
                   title="Sign out"
                 >
                   <LogOut className="w-4 h-4" />
@@ -120,7 +149,7 @@ export default function Layout({ activeTab, setActiveTab, onOpenAiChat, toast, c
             ) : (
               <button
                 onClick={() => setAuthModalOpen(true)}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-slate-800 transition"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink text-white text-xs font-bold hover:bg-slate-800 transition"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>Sign In</span>
@@ -133,20 +162,45 @@ export default function Layout({ activeTab, setActiveTab, onOpenAiChat, toast, c
       {/* Main Content */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6">{children}</main>
 
-      {/* Floating AI Assistant Trigger */}
+      {/* Signature Swiggy Floating Bottom Cart Bar */}
+      {totalItems > 0 && (
+        <div className="fixed bottom-16 md:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-lg animate-slide-up">
+          <button
+            onClick={() => setCartOpen(true)}
+            className="w-full px-5 py-3.5 rounded-2xl bg-brandGreen hover:bg-brandGreen-dark text-white shadow-float flex items-center justify-between transition active:scale-[0.99]"
+          >
+            <div className="text-left">
+              <div className="text-xs font-extrabold tracking-wide">
+                {totalItems} {totalItems === 1 ? 'ITEM' : 'ITEMS'} • ₹{subtotal}
+              </div>
+              <div className="text-[10px] text-emerald-100 font-semibold">
+                Extra campus coupon savings at checkout
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 font-extrabold text-xs tracking-wide">
+              VIEW CART
+              <ArrowRight className="w-4 h-4" />
+            </div>
+          </button>
+        </div>
+      )}
+
+      {/* Floating AI Assistant Pill */}
       <button
         onClick={onOpenAiChat}
-        className="fixed bottom-20 md:bottom-6 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-swiggy-500 to-orange-600 text-white font-bold text-sm shadow-lg hover:scale-105 active:scale-95 transition-transform"
+        className={`fixed right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-swiggy-500 to-orange-600 text-white font-extrabold text-xs shadow-float hover:scale-105 active:scale-95 transition-all animate-pulse-soft ${
+          totalItems > 0 ? 'bottom-36 md:bottom-24' : 'bottom-20 md:bottom-6'
+        }`}
       >
         <Sparkles className="w-4 h-4" />
         <span>Ask Campus AI</span>
       </button>
 
-      {/* Toast Notification */}
+      {/* Toast */}
       {toast && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 animate-slide-up">
           <div
-            className={`px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold text-white flex items-center gap-2 ${
+            className={`px-4 py-2.5 rounded-2xl shadow-float text-xs font-bold text-white flex items-center gap-2 ${
               toast.type === 'error' ? 'bg-red-600' : 'bg-ink'
             }`}
           >
@@ -156,14 +210,14 @@ export default function Layout({ activeTab, setActiveTab, onOpenAiChat, toast, c
       )}
 
       {/* Mobile Bottom Nav */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 px-2 py-1.5 flex items-center justify-around">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 px-1 py-1.5 flex items-center justify-around">
         {NAV_ITEMS.map(({ id, short, icon: Icon }) => {
           const active = activeTab === id;
           return (
             <button
               key={id}
               onClick={() => setActiveTab(id)}
-              className={`flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold ${
+              className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-bold ${
                 active ? 'text-swiggy-600' : 'text-slate-500'
               }`}
             >
