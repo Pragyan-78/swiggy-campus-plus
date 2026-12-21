@@ -13,7 +13,6 @@ import GroupOrderPage from './pages/GroupOrderPage.jsx';
 import SubscriptionPage from './pages/SubscriptionPage.jsx';
 import DineoutPage from './pages/DineoutPage.jsx';
 import OrdersPage from './pages/OrdersPage.jsx';
-import ArchitecturePage from './pages/ArchitecturePage.jsx';
 
 function AppShell() {
   const { refreshMcp } = useMcp();
@@ -75,7 +74,6 @@ function AppShell() {
       {activeTab === 'pass' && <SubscriptionPage onToast={showToast} />}
       {activeTab === 'dineout' && <DineoutPage onToast={showToast} />}
       {activeTab === 'orders' && <OrdersPage onToast={showToast} />}
-      {activeTab === 'arch' && <ArchitecturePage />}
 
       <AuthModal onToast={showToast} />
       <McpDrawer />

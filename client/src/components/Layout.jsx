@@ -4,7 +4,6 @@ import {
   Users,
   CalendarCheck,
   ReceiptText,
-  Cpu,
   Terminal,
   ShieldCheck,
   LogIn,
@@ -26,7 +25,6 @@ const NAV_ITEMS = [
   { id: 'pass', label: 'MessPass', short: 'Pass', icon: CalendarCheck },
   { id: 'dineout', label: 'Dineout', short: 'Dineout', icon: Utensils },
   { id: 'orders', label: 'Savings', short: 'Orders', icon: ReceiptText },
-  { id: 'arch', label: 'Impact', short: 'Impact', icon: Cpu },
 ];
 
 export default function Layout({ activeTab, setActiveTab, onOpenAiChat, toast, children }) {
