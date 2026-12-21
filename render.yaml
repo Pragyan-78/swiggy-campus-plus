@@ -1,0 +1,30 @@
+# 1-Click Render Blueprint Deployment
+# Push this repo to GitHub -> Render Dashboard -> New -> Blueprint
+services:
+  - type: web
+    name: swiggy-campus
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: ENABLE_DEMO_AUTH
+        value: "true"
+      - key: SWIGGY_MCP_MODE
+        value: simulated
+      - key: MONGO_URI
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
