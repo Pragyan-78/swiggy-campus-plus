@@ -1,6 +1,8 @@
 # Swiggy Campus — Food for Thought 2.0 Prototype
 
-A full-stack **MERN** web application built for **Swiggy || Food for Thought 2.0** combining four high-impact student dining innovations into one unified campus experience — complete with **OAuth 2.0 / OAuth 2.1 PKCE**, real-time **Socket.IO**, **Swiggy MCP** JSON-RPC 2.0 integration, **Docker**, and **CI/CD**.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Pragyan-78/swiggy-campus-plus)
+
+A full-stack **MERN** web application built for **Swiggy || Food for Thought 2.0** (customized with **NIT Silchar** hostels) combining four high-impact student dining innovations into one unified campus experience — complete with **OAuth 2.0 / OAuth 2.1 PKCE**, real-time **Socket.IO**, **Swiggy MCP** JSON-RPC 2.0 integration, **Dineout Campus**, **Docker**, and **CI/CD**.
 
 ---
 

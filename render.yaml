@@ -1,8 +1,10 @@
-# 1-Click Render Blueprint Deployment
-# Push this repo to GitHub -> Render Dashboard -> New -> Blueprint
+# 1-Click Render Blueprint Deployment (Zero-Config!)
+# Click: https://render.com/deploy?repo=https://github.com/Pragyan-78/swiggy-campus-plus
+# All optional keys (MONGO_URI, GOOGLE_CLIENT_ID, GEMINI_API_KEY, SWIGGY_MCP_BEARER_TOKEN)
+# can be added later inside Render Dashboard -> Environment.
 services:
   - type: web
-    name: swiggy-campus
+    name: swiggy-campus-plus
     runtime: docker
     plan: free
     region: singapore
@@ -20,11 +22,3 @@ services:
         value: "true"
       - key: SWIGGY_MCP_MODE
         value: simulated
-      - key: MONGO_URI
-        sync: false
-      - key: GOOGLE_CLIENT_ID
-        sync: false
-      - key: GOOGLE_CLIENT_SECRET
-        sync: false
-      - key: GEMINI_API_KEY
-        sync: false
